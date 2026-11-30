@@ -24,8 +24,11 @@ import org.mockito.MockedStatic;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.io.ByteArrayInputStream;
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -46,6 +49,7 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -141,6 +145,58 @@ public class S3AdapterTest {
         when(s3.doesBucketExistV2(anyString())).thenReturn(false);
         assertTrue(adapter.putObject("a", "Box", "s", "p", "o", new ByteArrayInputStream(new byte[]{1})));
         verify(s3).createBucket("box");
+    }
+
+    @Test
+    public void putObject_setsContentLengthOnByteArrayStream() {
+        ArgumentCaptor<ObjectMetadata> captor = ArgumentCaptor.forClass(ObjectMetadata.class);
+        byte[] body = new byte[]{1, 2, 3, 4};
+        assertTrue(adapter.putObject("acct", "Bucket", "src", "proc", "a.bin", new ByteArrayInputStream(body)));
+        verify(s3).putObject(eq("bucket"), eq("src/proc/a.bin"), any(InputStream.class), captor.capture());
+        assertEquals(4L, captor.getValue().getContentLength());
+    }
+
+    @Test
+    public void putObject_setsContentLengthWhenStreamLengthIsUnknown() {
+        ArgumentCaptor<ObjectMetadata> captor = ArgumentCaptor.forClass(ObjectMetadata.class);
+        InputStream unknown = new InputStream() {
+            private final byte[] data = new byte[]{9, 8, 7};
+            private int i;
+            @Override
+            public int read() {
+                return i < data.length ? data[i++] & 0xff : -1;
+            }
+        };
+        assertTrue(adapter.putObject("acct", "Bucket", "src", "proc", "a.bin", unknown));
+        verify(s3).putObject(eq("bucket"), eq("src/proc/a.bin"), any(InputStream.class), captor.capture());
+        assertEquals(3L, captor.getValue().getContentLength());
+    }
+
+    @Test
+    public void putObject_setsContentLengthFromFileStream() throws Exception {
+        Path file = Files.createTempFile("khazana-s3-", ".bin");
+        Files.write(file, new byte[]{1, 2});
+        ArgumentCaptor<ObjectMetadata> captor = ArgumentCaptor.forClass(ObjectMetadata.class);
+        try (FileInputStream in = new FileInputStream(file.toFile())) {
+            assertTrue(adapter.putObject("acct", "Bucket", "src", "proc", "a.bin", in));
+        } finally {
+            Files.deleteIfExists(file);
+        }
+        verify(s3).putObject(eq("bucket"), eq("src/proc/a.bin"), any(InputStream.class), captor.capture());
+        assertEquals(2L, captor.getValue().getContentLength());
+    }
+
+    @Test
+    public void addObjectMetaData_setsContentLengthFromSourceObject() {
+        ObjectMetadata source = new ObjectMetadata();
+        source.setContentLength(4);
+        S3Object object = s3Object("body");
+        object.setObjectMetadata(source);
+        when(s3.getObject(anyString(), anyString())).thenReturn(object);
+        adapter.addObjectMetaData("a", "b", "s", "p", "o", Map.of("k", "v"));
+        ArgumentCaptor<PutObjectRequest> captor = ArgumentCaptor.forClass(PutObjectRequest.class);
+        verify(s3).putObject(captor.capture());
+        assertEquals(4L, captor.getValue().getMetadata().getContentLength());
     }
 
     @Test
@@ -406,6 +462,9 @@ public class S3AdapterTest {
         assertEquals("blue", adapter.getTags("a", "Bucket").get("color"));
         adapter.deleteTags("a", "Bucket", List.of("color"));
         verify(s3).deleteObject("bucket", "Tags/color");
+        ArgumentCaptor<ObjectMetadata> captor = ArgumentCaptor.forClass(ObjectMetadata.class);
+        verify(s3).putObject(eq("bucket"), eq("Tags/color"), any(InputStream.class), captor.capture());
+        assertEquals(4L, captor.getValue().getContentLength());
     }
 
     @Test
