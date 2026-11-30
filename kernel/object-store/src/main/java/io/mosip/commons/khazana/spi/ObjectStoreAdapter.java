@@ -62,7 +62,8 @@ public interface ObjectStoreAdapter {
     /**
      * Writes {@code data} as the object at the given path.
      * <p>
-     * {@code S3Adapter} creates the bucket when it is missing and closes {@code data}.
+     * {@code S3Adapter} creates the bucket when it is missing, sets {@code Content-Length}
+     * so AWS SDK 1.x does not buffer the stream in heap, and closes {@code data}.
      * {@code PosixAdapter} stores the bytes as a zip entry. {@code SwiftAdapter} uploads
      * the stream and creates the container when it is missing.
      *

@@ -7,6 +7,7 @@ import static io.mosip.commons.khazana.constant.KhazanaErrorCodes.OBJECT_STORE_N
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -20,7 +21,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import io.mosip.commons.khazana.util.SafeS3InputStream;
 import jakarta.annotation.PreDestroy;
-import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -67,6 +67,8 @@ import io.mosip.kernel.core.logger.spi.Logger;
  * {@code getObject} returns a {@link io.mosip.commons.khazana.util.SafeS3InputStream}.
  * {@link #moveObject} copies then optionally deletes. {@link #listObjectsByPrefix}
  * returns container-relative keys under the prefix (paginated {@code ListObjectsV2}).
+ * {@link #putObject} and tag writes set {@code Content-Length} so AWS SDK 1.x does not
+ * buffer the stream in heap.
  *
  * Key improvements:
  * - Proper try-with-resources for stream management
@@ -290,7 +292,8 @@ public class S3Adapter implements ObjectStoreAdapter {
 
     /**
      * Writes {@code data} to the object key, creating the bucket when it is missing.
-     * {@code data} is closed before this method returns.
+     * {@code data} is closed before this method returns. {@code Content-Length} is set
+     * on the upload so the AWS SDK 1.x client does not buffer the stream in memory.
      *
      * @param account    object-store account; bucket when account-as-bucket mode is on
      * @param container  bucket when account-as-bucket mode is off, otherwise the first key segment
@@ -327,9 +330,8 @@ public class S3Adapter implements ObjectStoreAdapter {
                     existingBuckets.add(bucketName);
             }
 
-            // Use try-with-resources to ensure stream is properly closed
-            try (InputStream inputStream = data) {
-                connection.putObject(bucketName, finalObjectName, inputStream, new ObjectMetadata());
+            try (LengthKnownStream sized = withContentLength(data)) {
+                connection.putObject(bucketName, finalObjectName, sized.stream, sized.metadata);
                 long endTime = System.currentTimeMillis();
                 LOGGER.info(SESSIONID, REGISTRATIONID, "putObject - method completed successfully in " + (endTime - startTime) + "ms for objectName: " + objectName);
                 return true;
@@ -377,17 +379,28 @@ public class S3Adapter implements ObjectStoreAdapter {
             AmazonS3 client = getConnection(bucketName);
             s3Object = client.getObject(bucketName, finalObjectName);
             ObjectMetadata objectMetadata = new ObjectMetadata();
+            ObjectMetadata sourceMeta = s3Object.getObjectMetadata();
+            long knownLength = sourceMeta != null ? sourceMeta.getContentLength() : 0;
 
-            if (s3Object.getObjectMetadata() != null && s3Object.getObjectMetadata().getUserMetadata() != null)
-                s3Object.getObjectMetadata().getUserMetadata().entrySet().forEach(m -> objectMetadata.addUserMetadata(m.getKey(), m.getValue()));
+            if (sourceMeta != null && sourceMeta.getUserMetadata() != null)
+                sourceMeta.getUserMetadata().entrySet().forEach(m -> objectMetadata.addUserMetadata(m.getKey(), m.getValue()));
 
             metadata.entrySet().stream().forEach(m -> objectMetadata.addUserMetadata(m.getKey(), m.getValue() != null ? m.getValue().toString() : null));
 
-            // IMPORTANT: Use try-with-resources to ensure proper stream cleanup
             try (InputStream content = s3Object.getObjectContent()) {
-                PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, finalObjectName, content, objectMetadata);
-                putObjectRequest.getRequestClientOptions().setReadLimit(readlimit);
-                client.putObject(putObjectRequest);
+                if (knownLength > 0) {
+                    objectMetadata.setContentLength(knownLength);
+                    PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, finalObjectName, content, objectMetadata);
+                    putObjectRequest.getRequestClientOptions().setReadLimit(readlimit);
+                    client.putObject(putObjectRequest);
+                } else {
+                    try (LengthKnownStream sized = withContentLength(content)) {
+                        objectMetadata.setContentLength(sized.metadata.getContentLength());
+                        PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, finalObjectName, sized.stream, objectMetadata);
+                        putObjectRequest.getRequestClientOptions().setReadLimit(readlimit);
+                        client.putObject(putObjectRequest);
+                    }
+                }
                 long endTime = System.currentTimeMillis();
                 LOGGER.info(SESSIONID, REGISTRATIONID, "addObjectMetaData - method completed successfully in " + (endTime - startTime) + "ms for objectName: " + objectName);
                 return metadata;
@@ -990,13 +1003,14 @@ public class S3Adapter implements ObjectStoreAdapter {
             }
             for(Entry<String, String> entry:tags.entrySet()) {
                 String tagName=null;
-                InputStream data = IOUtils.toInputStream(entry.getValue(), StandardCharsets.UTF_8);
+                byte[] tagBytes = entry.getValue().getBytes(StandardCharsets.UTF_8);
                 tagName = ObjectStoreUtil.getName(finalObjectName, entry.getKey());
                 try {
                     LOGGER.info(SESSIONID, REGISTRATIONID, "addTags - adding tag: " + entry.getKey() + " for container: " + container);
-                    // Use try-with-resources to ensure stream closure
-                    try (InputStream tagData = data) {
-                        connection.putObject(bucketName, tagName, tagData, new ObjectMetadata());
+                    ObjectMetadata tagMetadata = new ObjectMetadata();
+                    tagMetadata.setContentLength(tagBytes.length);
+                    try (InputStream tagData = new ByteArrayInputStream(tagBytes)) {
+                        connection.putObject(bucketName, tagName, tagData, tagMetadata);
                     }
                 } catch (Exception e) {
                     if (e instanceof AmazonS3Exception && (e.getMessage().contains(TAG_BACKWARD_COMPATIBILITY_ERROR)
@@ -1243,6 +1257,49 @@ public class S3Adapter implements ObjectStoreAdapter {
             long endTime = System.currentTimeMillis();
             LOGGER.debug(SESSIONID, REGISTRATIONID, "addBucketPrefix - prefix added in " + (endTime - startTime) + "ms, bucketName: " + bucketName);
             return bucketName;
+        }
+    }
+
+    /**
+     * Gives the SDK a {@code Content-Length} so it does not copy the stream into heap
+     * (AWS SDK 1.x logs "No content length specified for stream data" otherwise).
+     * {@link ByteArrayInputStream} and {@link FileInputStream} already know their size.
+     * Other streams are read once and wrapped so the length is known before upload.
+     *
+     * @param data object body; closed by the returned wrapper
+     * @return stream plus metadata with {@code Content-Length} set
+     * @throws IOException when the stream cannot be measured or read
+     */
+    private LengthKnownStream withContentLength(InputStream data) throws IOException {
+        if (data instanceof ByteArrayInputStream) {
+            return new LengthKnownStream(data, ((ByteArrayInputStream) data).available());
+        }
+        if (data instanceof FileInputStream fileStream) {
+            long remaining = fileStream.getChannel().size() - fileStream.getChannel().position();
+            return new LengthKnownStream(data, remaining);
+        }
+        try (InputStream in = data) {
+            byte[] bytes = in.readAllBytes();
+            return new LengthKnownStream(new ByteArrayInputStream(bytes), bytes.length);
+        }
+    }
+
+    /**
+     * Upload stream with {@code Content-Length} already set on {@link #metadata}.
+     */
+    private static final class LengthKnownStream implements AutoCloseable {
+        private final InputStream stream;
+        private final ObjectMetadata metadata;
+
+        private LengthKnownStream(InputStream stream, long contentLength) {
+            this.stream = stream;
+            this.metadata = new ObjectMetadata();
+            this.metadata.setContentLength(contentLength);
+        }
+
+        @Override
+        public void close() throws IOException {
+            stream.close();
         }
     }
 }

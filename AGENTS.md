@@ -42,6 +42,7 @@ Primary adapter. AWS SDK 1.x (`com.amazonaws`). One shared `AmazonS3` client. On
 - Lowercase every bucket name. Prepend `object.store.s3.bucket-name-prefix` when set.
 - `use.account.as.bucketname=false` (default): bucket is the container. `true`: bucket is the account and the key is `container/` + object name.
 - Tags are objects under `Tags/`, not native S3 object tags.
+- `putObject` and tag writes set `Content-Length` so AWS SDK 1.x does not heap-buffer the stream (`AmazonS3Client - No content length specified`).
 - `listObjectsByPrefix` uses paginated `ListObjectsV2`. When the account is the bucket, returned keys have the `container/` segment stripped.
 - `moveObject` copies then optionally deletes. A missing source throws `ObjectStoreAdapterException` wrapping `AmazonS3Exception` (HTTP 404).
 - `removeContainer` and `pack` return false.
