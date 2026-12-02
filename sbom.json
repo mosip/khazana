@@ -4,14 +4,14 @@
     "dataLicense": "CC0-1.0",
     "SPDXID": "SPDXRef-DOCUMENT",
     "name": "com.github.mosip/khazana",
-    "documentNamespace": "https://spdx.org/spdxdocs/sbom-diff/389d3217-6bc8-4f2b-b377-3ec21b9d8b1f",
+    "documentNamespace": "https://spdx.org/spdxdocs/sbom-diff/c2918e05-26b4-424b-8850-0ccc81d7d9ee",
     "creationInfo": {
       "creators": [
         "Tool: syft-1.57.2",
         "Tool: mosip-sbom-diff",
         "Tool: ClearlyDefined"
       ],
-      "created": "2026-12-02T14:25:29Z"
+      "created": "2026-12-02T14:58:44Z"
     },
     "comment": "mosip/khazana@release-1.4.x (commit 146c6f01db94830b99922af18d8956149b9ba3f3), GitHub dependency-graph SBOM format. Multi-licensed packages record only the most permissive license option.",
     "packages": [
@@ -635,7 +635,7 @@
         "versionInfo": "2.11",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "LicenseRef-GNU-Lesser-General-Public-License--Version-3",
+        "licenseConcluded": "LGPL-3.0-only",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -2030,7 +2030,7 @@
         "versionInfo": "1.78.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "LicenseRef-Bouncy-Castle-Licence",
+        "licenseConcluded": "MIT",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -2045,7 +2045,7 @@
         "versionInfo": "1.78.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "LicenseRef-Bouncy-Castle-Licence",
+        "licenseConcluded": "MIT",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -2060,7 +2060,7 @@
         "versionInfo": "1.78.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "LicenseRef-Bouncy-Castle-Licence",
+        "licenseConcluded": "MIT",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -5179,24 +5179,19 @@
     ],
     "hasExtractedLicensingInfos": [
       {
-        "licenseId": "LicenseRef-Bouncy-Castle-Licence",
-        "name": "Bouncy Castle Licence",
-        "extractedText": "License declared by the package as \"Bouncy Castle Licence\"; full text not captured by the scanner."
-      },
-      {
-        "licenseId": "LicenseRef-GNU-Lesser-General-Public-License--Version-3",
-        "name": "GNU Lesser General Public License, Version 3",
-        "extractedText": "License declared by the package as \"GNU Lesser General Public License, Version 3\"; full text not captured by the scanner."
-      },
-      {
         "licenseId": "LicenseRef-GNU-Lesser-Public-License",
         "name": "GNU Lesser Public License",
-        "extractedText": "License declared by the package as \"GNU Lesser Public License\"; full text not captured by the scanner."
+        "extractedText": "GNU Lesser Public License",
+        "seeAlsos": [
+          "http://www.gnu.org/licenses/lgpl.html"
+        ],
+        "comment": "Verbatim license reference from the package metadata (Maven pom <licenses>)."
       },
       {
         "licenseId": "LicenseRef-Public-Domain",
         "name": "Public Domain",
-        "extractedText": "License declared by the package as \"Public Domain\"; full text not captured by the scanner."
+        "extractedText": "Public Domain",
+        "comment": "Verbatim license reference from the package metadata (Maven pom <licenses>)."
       }
     ]
   }
