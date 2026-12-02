@@ -4,16 +4,16 @@
     "dataLicense": "CC0-1.0",
     "SPDXID": "SPDXRef-DOCUMENT",
     "name": "com.github.mosip/khazana",
-    "documentNamespace": "https://spdx.org/spdxdocs/sbom-diff/8d40a11f-8fc9-40d4-8ee0-d1bce3d2ba88",
+    "documentNamespace": "https://spdx.org/spdxdocs/sbom-diff/389d3217-6bc8-4f2b-b377-3ec21b9d8b1f",
     "creationInfo": {
       "creators": [
         "Tool: syft-1.57.2",
         "Tool: mosip-sbom-diff",
         "Tool: ClearlyDefined"
       ],
-      "created": "2026-12-02T13:38:03Z"
+      "created": "2026-12-02T14:25:29Z"
     },
-    "comment": "mosip/khazana@release-1.4.x (commit 146c6f01db94830b99922af18d8956149b9ba3f3), GitHub dependency-graph SBOM format.",
+    "comment": "mosip/khazana@release-1.4.x (commit 146c6f01db94830b99922af18d8956149b9ba3f3), GitHub dependency-graph SBOM format. Multi-licensed packages record only the most permissive license option.",
     "packages": [
       {
         "name": "com.github.mosip/khazana",
@@ -95,7 +95,7 @@
         "versionInfo": "1.4.14",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-1.0 AND LicenseRef-GNU-Lesser-General-Public-License",
+        "licenseConcluded": "EPL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -110,7 +110,7 @@
         "versionInfo": "1.4.14",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-1.0 AND LicenseRef-GNU-Lesser-General-Public-License",
+        "licenseConcluded": "EPL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -125,7 +125,7 @@
         "versionInfo": "1.4.14",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-1.0 AND LicenseRef-GNU-Lesser-General-Public-License",
+        "licenseConcluded": "EPL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -425,7 +425,7 @@
         "versionInfo": "0.9.5.4",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-1.0 AND LGPL-2.1-only",
+        "licenseConcluded": "EPL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -440,7 +440,7 @@
         "versionInfo": "0.2.15",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-1.0 AND LGPL-2.1-only",
+        "licenseConcluded": "EPL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -530,7 +530,7 @@
         "versionInfo": "2.1.0",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "Apache-2.0 AND BSD-3-Clause",
+        "licenseConcluded": "Apache-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1265,7 +1265,7 @@
         "versionInfo": "2.1.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-2.0 AND GPL-2.0-with-classpath-exception",
+        "licenseConcluded": "EPL-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1295,7 +1295,7 @@
         "versionInfo": "3.1.0",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "BSD-3-Clause AND EPL-2.0",
+        "licenseConcluded": "BSD-3-Clause",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1310,7 +1310,7 @@
         "versionInfo": "2.0.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "EPL-2.0 AND GPL-2.0-with-classpath-exception",
+        "licenseConcluded": "EPL-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1370,7 +1370,7 @@
         "versionInfo": "1.2.0",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "(CDDL-1.0 OR GPL-2.0-with-classpath-exception)",
+        "licenseConcluded": "CDDL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1400,7 +1400,7 @@
         "versionInfo": "1.2",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "(CDDL-1.0 OR GPL-2.0-with-classpath-exception)",
+        "licenseConcluded": "CDDL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1415,7 +1415,7 @@
         "versionInfo": "2.2",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "BSD-3-Clause AND EPL-1.0",
+        "licenseConcluded": "BSD-3-Clause",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1430,7 +1430,7 @@
         "versionInfo": "1.3",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "(CDDL-1.0 OR GPL-2.0-with-classpath-exception)",
+        "licenseConcluded": "CDDL-1.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1460,7 +1460,7 @@
         "versionInfo": "2.3.1",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "CDDL-1.1 AND GPL-2.0-with-classpath-exception",
+        "licenseConcluded": "CDDL-1.1",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1580,7 +1580,7 @@
         "versionInfo": "5.13.0",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "Apache-2.0 AND LGPL-2.1-or-later",
+        "licenseConcluded": "Apache-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -1610,7 +1610,7 @@
         "versionInfo": "6.4",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "Apache-2.0 AND MIT",
+        "licenseConcluded": "Apache-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -2210,7 +2210,7 @@
         "versionInfo": "2.1.12",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "BSD-2-Clause AND CC0-1.0",
+        "licenseConcluded": "BSD-2-Clause",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -2285,7 +2285,7 @@
         "versionInfo": "3.27.0-GA",
         "downloadLocation": "NOASSERTION",
         "filesAnalyzed": false,
-        "licenseConcluded": "Apache-2.0 AND LGPL-2.1-only AND MPL-1.1",
+        "licenseConcluded": "Apache-2.0",
         "externalRefs": [
           {
             "referenceCategory": "PACKAGE-MANAGER",
@@ -5175,6 +5175,28 @@
         "spdxElementId": "SPDXRef-github-mosip-khazana-release-1-4-x-146c6f",
         "relatedSpdxElement": "SPDXRef-maven-software.amazon.eventstreameventstream-1.0.1-9c08cf",
         "relationshipType": "DEPENDS_ON"
+      }
+    ],
+    "hasExtractedLicensingInfos": [
+      {
+        "licenseId": "LicenseRef-Bouncy-Castle-Licence",
+        "name": "Bouncy Castle Licence",
+        "extractedText": "License declared by the package as \"Bouncy Castle Licence\"; full text not captured by the scanner."
+      },
+      {
+        "licenseId": "LicenseRef-GNU-Lesser-General-Public-License--Version-3",
+        "name": "GNU Lesser General Public License, Version 3",
+        "extractedText": "License declared by the package as \"GNU Lesser General Public License, Version 3\"; full text not captured by the scanner."
+      },
+      {
+        "licenseId": "LicenseRef-GNU-Lesser-Public-License",
+        "name": "GNU Lesser Public License",
+        "extractedText": "License declared by the package as \"GNU Lesser Public License\"; full text not captured by the scanner."
+      },
+      {
+        "licenseId": "LicenseRef-Public-Domain",
+        "name": "Public Domain",
+        "extractedText": "License declared by the package as \"Public Domain\"; full text not captured by the scanner."
       }
     ]
   }
