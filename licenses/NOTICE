@@ -4,7 +4,7 @@ Copyright (c) 2018-2026 MOSIP
 ================================================================================
 
 khazana is MPL 2.0 (see ../LICENSE). Spring Boot 4.1.1 / Java 21.
-Versions match kernel/pom.xml (khazana-parent 1.4.1-SNAPSHOT).
+Versions match kernel/pom.xml (khazana-parent 1.4.0-SNAPSHOT).
 License texts in this directory keep their own copyright years
 (Apache License text: Copyright 2004 The Apache Software Foundation;
  LGPL-3.0 text: Copyright (C) 2007 Free Software Foundation, Inc.).
@@ -58,7 +58,7 @@ ELECTED / ALLOWED (Use with MOSIP = Yes)
 
 Mozilla Public License 2.0 (../LICENSE, MPL-2.0.txt)
   Copyright (c) 2018-2026 MOSIP
-  This repository (khazana-parent, khazana) 1.4.1-SNAPSHOT
+  This repository (khazana-parent, khazana) 1.4.0-SNAPSHOT
   io.mosip.kernel:kernel-core 1.4.1-SNAPSHOT
   io.mosip.kernel:kernel-keymanager-service 1.4.1-rc.1 (classifier lib)
 

@@ -2,8 +2,8 @@ THIRD-PARTY-NOTICES
 
 This project includes third-party packages distributed under various open-source licenses.
 
-Reactor: io.mosip.commons:khazana-parent 1.4.1-SNAPSHOT
-Artifact: io.mosip.commons:khazana 1.4.1-SNAPSHOT
+Reactor: io.mosip.commons:khazana-parent 1.4.0-SNAPSHOT
+Artifact: io.mosip.commons:khazana 1.4.0-SNAPSHOT
 Parent: org.springframework.boot:spring-boot-starter-parent 4.1.1 (Java 21)
 Policy: no kernel-bom. kernel-core is pinned directly. See licenses/NOTICE for the MOSIP MPL compatibility matrix.
 Resolved from Maven Central / local snapshots on 2026-09-29.
@@ -11,7 +11,7 @@ Resolved from Maven Central / local snapshots on 2026-09-29.
 ================================================================================
 Package: MOSIP Khazana (this repository)
 Artifacts: khazana-parent, khazana
-Version: 1.4.1-SNAPSHOT
+Version: 1.4.0-SNAPSHOT
 License: Mozilla Public License 2.0
 Copyright: (c) 2018-2026 MOSIP
 Homepage: https://github.com/mosip/khazana
