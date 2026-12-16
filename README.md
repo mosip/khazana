@@ -6,7 +6,7 @@
 
 **Khazana** is the MOSIP object-store library. It publishes one JAR, `io.mosip.commons:khazana`, with pluggable adapters for S3/MinIO, a local zip (POSIX) store, and OpenStack Swift. Registration client, registration processor, datashare, resident, and idrepo inject the adapter they need.
 
-Parent Maven coordinates: `io.mosip.commons:khazana-parent` (`1.4.1-SNAPSHOT`). The parent POM follows the same shape as [bio-utils](https://github.com/mosip/bio-utils): `spring-boot-starter-parent` **4.1.1**, Java 21, **no `kernel-bom`**.
+Parent Maven coordinates: `io.mosip.commons:khazana-parent` (`1.4.0-SNAPSHOT`). The parent POM follows the same shape as [bio-utils](https://github.com/mosip/bio-utils): `spring-boot-starter-parent` **4.1.1**, Java 21, **no `kernel-bom`**.
 
 ## Features
 
@@ -97,7 +97,7 @@ mvn verify -Psonar -Dgpg.skip=true
 <dependency>
   <groupId>io.mosip.commons</groupId>
   <artifactId>khazana</artifactId>
-  <version>1.4.1-SNAPSHOT</version>
+  <version>1.4.0-SNAPSHOT</version>
 </dependency>
 ```
 
